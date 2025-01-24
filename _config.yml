@@ -25,11 +25,13 @@ defaults:
             layout: default
             title: "The Page Between Reality"
     - # All sub pages are typically going to be in here
+      # TODO: This should be merged with the above since all pages are now in this subdirectory and moved via the permalink control
         scope:
             path: "pages"
         values:
             type: sub
             header_logo: true
+    # TODO: Make a "main pages" directory that contains all pages permalinked to the root
     - # Error pages
         scope:
             path: "pages/errors"
