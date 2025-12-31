@@ -4,7 +4,13 @@
         {% comment %} Auto update year so I never have to think about this again (unless I don't update any part of the entire site for an entire year) {% endcomment -%}
         Copyright © {{ site.time | date: "%Y" }} BetweenReality<br>
         Site Last Updated: {{ site.time | date: "%B %d, %Y" }}<br>
-        <a href="/pages/about">About</a> • <a href="/pages/contact">Contact</a><br>
+        <a href="/">Home</a> • <a href="/pages/about">About</a> • <a href="/pages/contact">Contact</a><br>
         <i>Looks like you've reached the bottom. There is nothing more for you here. Turn back before it is too late...</i>
     </div>
+    {% comment %} TODO: Footer icon for yt embeds {% endcomment %}
+    {% comment %} <div id="bottom-right-icons">
+        <div id="bottom-yt-embed-toggle">
+            Test <button class="yt-embed-button yt-embed-button-styling js-element" title="Javascript Disabled" onClick="yt_embed_button_onclick()" disabled><img class="yt-embed-button-img" src="/media/images/youtube/old_icon_gray.png" width="16" height="16">TEST</button>
+        </div>
+    </div> {% endcomment %}
 </footer>
