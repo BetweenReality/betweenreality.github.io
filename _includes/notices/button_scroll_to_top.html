@@ -1,0 +1,10 @@
+{% if page_no_scrollbutton != "true" -%}
+
+{% comment %} <div id="scroll-to-top-container"><a id="scroll-to-top" href="#">∧</a></div> {% endcomment %}
+<div id="scroll-to-top-container"><a id="scroll-to-top" href="#">
+    {% include utils/include_svg.html href="/media/images/page/directory_indicator.svg#directory-indicator-svg" id="scroll-to-top-icon" width="12px" height="12px" %}
+</a></div>
+<!-- The HTML method above changes the URL and adds to the browser history, which is less than ideal but it works. For those who use Javascript we can fix that problem -->
+<script src="/scripts/fix_scroll_to_top.js"></script>
+
+{% endif -%}

@@ -1,0 +1,14 @@
+{% comment %} Quickly create an image-based emoji {% endcomment -%}
+{% comment %}
+    Parameters:
+    src  = The path to the image to use for the emoji. This is ignored if `type` is provided and valid.
+    type = Select from the predefined type list below. If the emoji isn't part of that list, either add it or use src.
+{% endcomment -%}
+
+{% assign _emoji_src = include.src -%}
+
+{% case include.type -%}
+    {% when "pmam:weebcringe_magnesium" %}{% assign _emoji_src = "/pages/source_engine/portal_2/maps/pmam/emoji/1081025872175308901.webp" -%}
+{% endcase -%}
+
+<img class="img-emoji" src="{{ _emoji_src }}">

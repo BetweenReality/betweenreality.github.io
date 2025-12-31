@@ -53,6 +53,13 @@
     {% else %}{{ layout.no_scrollbutton }}{% endif -%}
 {% endcapture -%}
 
+{% comment %} NOTE: Should only be true when there is a youtube embed on the page, otherwise do not include this to prevent running unnecessary javascript {% endcomment -%}
+{% comment %} NOTE: The file for this also needs to be manually included on any page that needs it, since I didn't put it in a top level layout {% endcomment -%}
+{% capture page_show_ytembedbutton -%}
+    {% if page.show_ytembedbutton != nil %}{{ page.show_ytembedbutton -}}
+    {% else %}{{ layout.show_ytembedbutton }}{% endif -%}
+{% endcapture -%}
+
 {% comment %} Defaults {% endcomment -%}
 
 {% comment %} Set subtitle the same as title by default {% endcomment -%}

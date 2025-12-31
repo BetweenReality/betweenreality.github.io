@@ -1,10 +1,9 @@
-const GMAN = new Audio("/media/audio/gman/cleverly_done.wav");
-const AUDIO_BUTTON = document.getElementById("cleverly-done");
+const AUDIO_BUTTON = document.getElementById("gman");
+const GMAN = new Audio(AUDIO_BUTTON.getAttribute("data-gman"));
 var isPlaying = false;
 var playTimer;
 
-// Enable button here because if someone has javascript disabled the button won't do anything so it's useless to have it
-document.getElementById("unfinished-button").style.display = "block";
+// TODO: Generalize for any gman audio
 
 function gman_onEndPlayback() {
     AUDIO_BUTTON.textContent = "🕨";

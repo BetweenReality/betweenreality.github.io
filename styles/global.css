@@ -19,7 +19,9 @@
     /* NOTE: For a lighter effect you can use the original values in this order: 0.60, 0.80, 0.84, 0.88 */
     /* The ligher one is arguably better but I stayed with (the closest I could get within 2 decimal places to) the original tints just in case */
     --vec-noise: url("/media/vector/pages/backgrounds/bg_noise.svg");
-    --bg-light:   linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), var(--vec-noise);
+    --vec-lines-diag: url("/media/vector/pages/backgrounds/bg_lines_diagonal.svg");
+    --bg-lighter: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), var(--vec-noise);
+    --bg-light:   linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.70)), var(--vec-noise);
     --bg-regular: linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.80)), var(--vec-noise);
     --bg-dark:    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), var(--vec-noise);
     --bg-darker:  linear-gradient(rgba(0,0,0,0.89), rgba(0,0,0,0.89)), var(--vec-noise);
@@ -71,10 +73,10 @@ main {
     grid-template-columns: 1fr;
     flex: 1; /* Auto fill space so footer is always at the bottom */
 }
-main div {
+/* main div {
     grid-row-start: 1;
     grid-column-start: 1;
-}
+} */
 
 /* TODO: Potentially move stuff like this into their own files since we are using templates now */
 footer {
@@ -104,11 +106,12 @@ figure {
 
 /* Links */
 
-a:link          { color: #0088ff; }
-a:visited       { color: #ff00ff; }
-a:visited:hover { color: #ff88ff; }
-a:hover         { color: #00CCff; }
-a:active        { color: #88ff00; }
+/* NOTE: Fills are used for SVG icons used in links. If this interferes with something do this another way! */
+a:link          { color: #0088ff; fill: #0088ff; }
+a:hover         { color: #00CCff; fill: #00CCff; }
+a:visited       { color: #ff00ff; fill: #ff00ff; }
+a:visited:hover { color: #ff88ff; fill: #ff88ff; }
+a:active        { color: #88ff00; fill: #88ff00; }
 
 /* ---------- Custom ---------- */
 /* ---------------------------- */
@@ -122,7 +125,7 @@ a:active        { color: #88ff00; }
 
 #nav-links {
     display: flex;
-    background: var(--bg-light);
+    background: var(--bg-lighter);
     padding: 8px 0px 8px 0px;
     /* margin-bottom: 30px; */
     box-shadow: 0px 0px 20px #000000;
@@ -156,6 +159,9 @@ a:active        { color: #88ff00; }
     border-radius: 10px;
     box-shadow: 0px 0px 20px #000000; */
 }
+.nav-link-container {
+    position: relative;
+}
 
 #nav-bar {
     background: var(--bg-darker);
@@ -175,6 +181,9 @@ a:active        { color: #88ff00; }
     min-height: 100%;
     z-index: var(--zindex-def);
     
+    grid-row-start: 1;
+    grid-column-start: 1;
+    
     display: flex;
     flex-direction: column;
 }
@@ -193,28 +202,6 @@ a:active        { color: #88ff00; }
     height: 64px;
 }
 
-/* Decorations */
-
-/* TODO: Generalize this better */
-.title-centered {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-/* BUG: If this is wrapped in a link, it adds an additional ~3.5 pixels to the bottom padding (maybe to the top as well) for some reason. */
-/* Putting this on the link element has the same problem, except now the border is only on the bottom of the image and behind it */
-.image-border {
-    border: #555 solid 5px;
-    border-radius: 2px;
-    box-shadow: 0px 0px 20px #000000;
-}
-
-.shadow-box {
-    margin: 30px 10px 30px 10px;
-    padding: 10px;
-    box-shadow: -5px 5px 20px #000000;
-}
-
 /* Footer */
 
 #bottomBar {
@@ -228,35 +215,17 @@ a:active        { color: #88ff00; }
     margin: 0;
 }
 
-/* Modifiers */
-
-.indent1 { text-indent: 1em; }
-.indent2 { text-indent: 2em; }
-.indent3 { text-indent: 3em; }
-.indent4 { text-indent: 4em; }
-
-.allow-newline { white-space: pre-line; }
-.allow-whitespace { white-space: pre; }
-
-.content-center { justify-content: center; }
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-
-.align-vertical { vertical-align: middle; }
-
-.content-display-flex { display: flex; }
-
-/* TODO: Generalize these better */
-.text-shadow-green { text-shadow: 0px 0px 10px #00FF00; }
-.text-shadow-green-less { text-shadow: 0px 0px 5px #00FF00AA; }
-.text-shadow-orange-less { text-shadow: 0px 0px 5px #EFA30FAA; }
-
-.no-decoration { text-decoration: none; }
-
-.div-horizontal-align-center {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+#bottom-right-icons {
+    position: fixed;
+    bottom: 0px;
+    max-height: 0px;
+    width: 100%;
+}
+#bottom-yt-embed-toggle {
+    position: relative;
+    float: right;
+    bottom: calc(24px + 25px); /* HACK: Base size is 24px, so bring it up by that much so it's visible on screen */
+    right: 25px;
 }
 
 /* Tables */
@@ -287,12 +256,131 @@ a:active        { color: #88ff00; }
     padding: 5px 15px 5px 15px;
 }
 
+/* Decorations */
+
+/* TODO: Generalize this better */
+.title-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* BUG: If this is wrapped in a link, it adds an additional ~3.5 pixels to the bottom padding (maybe to the top as well) for some reason. */
+/* Putting this on the link element has the same problem, except now the border is only on the bottom of the image and behind it */
+.image-border {
+    display: flex;
+    border: #555 solid 5px;
+    border-radius: 2px;
+    /* TODO: Regular --bg vars don't work due to relying on background layers which border-image does not have. I can set the base SVG, but I need to tint it somehow */
+    /* border-image: var(--vec-noise); */
+    box-shadow: 0px 0px 20px #000000;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 90%;
+}
+.shadow-box {
+    margin: 30px 10px 30px 10px;
+    padding: 10px;
+    box-shadow: -5px 5px 20px #000000;
+    background-color: #00000008;
+}
+
+.img-emoji {
+    max-height: 1em;
+    max-width: 1em;
+    vertical-align: middle;
+}
+
+/* NOTE: These don't work due to browser restrictions on :visited, which makes visited links have the wrong glow color. This might be potentially bypassible with some hacky JS, but then I would have to use JS, so it may as well be useless. */
+/* .glow-link:link          { text-shadow: 0px 0px 10px #0088ffff; }
+.glow-link:hover         { text-shadow: 0px 0px 10px #00CCffff; }
+.glow-link:visited       { text-shadow: 0px 0px 10px #ff00ffff; }
+.glow-link:visited:hover { text-shadow: 0px 0px 10px #ff88ffff; }
+.glow-link:active        { text-shadow: 0px 0px 10px #88ff00ff; } */
+
+/* Modifiers */
+
+/* Javascript element. Should only be set to display javascript is enabled */
+.js-element { display: none; }
+
+.indent1 { text-indent: 1em; }
+.indent2 { text-indent: 2em; }
+.indent3 { text-indent: 3em; }
+.indent4 { text-indent: 4em; }
+
+.allow-newline { white-space: pre-line; }
+.allow-whitespace { white-space: pre; }
+
+/* TODO: Why are these so confusing */
+.content-center { justify-content: center; }
+.items-center { align-items: center; }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.align-vertical { vertical-align: middle; }
+
+.content-display-flex { display: flex; }
+
+.text-color-dimmed { color: #BBBBBB }
+
+/* TODO: Generalize these better */
+.text-shadow-green { text-shadow: 0px 0px 10px #00FF00; }
+.text-shadow-green-less { text-shadow: 0px 0px 5px #00FF00AA; }
+.text-shadow-yellow-less { text-shadow: 0px 0px 5px #e0ef0f; }
+.text-shadow-orange-less { text-shadow: 0px 0px 5px #EFA30FAA; }
+.text-shadow-red-less { text-shadow: 0px 0px 5px #EF290FAA; }
+
+.no-decoration { text-decoration: none; }
+
+.image-expand {
+    max-height: 100%;
+    max-width: 100%;
+}
+
+.bg-blur { backdrop-filter: blur(10px); }
+.bg-lighter { background: var(--bg-lighter); }
+.bg-light { background: var(--bg-light); }
+.bg-regular { background: var(--bg-regular); }
+.bg-dark { background: var(--bg-dark); }
+.bg-dark { background: var(--bg-darker); }
+
+.div-horizontal-align-center {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Should only be used for elements that should appear on small screens */
+.render-if-small-screen {
+    display: none;
+}
+@media (max-width: 800px) {
+    .render-if-small-screen {
+        display: block;
+    }
+}
+
+/* Kinda annoying, you can't style the video controls at all, at least in Firefox. That means we have to deal with ugly controls showing up the whole time or none at all */
+/* .video-hover-controls {
+    
+} */
+
+/* TODO: Move these into their own file */
+
 #scroll-to-top-container {
     position: relative;
     top: 100vh;
     max-height: calc(100% - 90vh);
+    
+    grid-row-start: 1;
+    grid-column-start: 1;
 }
-/* TODO: This makes the page scroll past where the end is supposed to be if the page content is smaller than the minimum expected height (meaning all content on the page is visible without scrolling) */
+/* TODO: This makes the page scroll past where the end is supposed to be if the page content is smaller than the minimum expected height (meaning all content on the page is visible without scrolling). For now just manually exclude this button on necessary pages. */
 #scroll-to-top {
     /* Position */
     position: sticky;
@@ -310,7 +398,56 @@ a:active        { color: #88ff00; }
     
     /* Background */
     background: var(--bg-dark);
-    border-image: var(--bg-light);
+    border-image: var(--bg-lighter);
     border-style: solid;
     border-radius: 32px;
+    box-shadow: -5px 5px 20px #0008;
+}
+
+#scroll-to-top-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#yt-embed-button-top {
+    /* Position */
+    /* position: sticky; */
+    position: absolute;
+    display: block;
+    top: calc(90px - 40px - 16px);
+    right: 32px;
+    z-index: var(--zindex-max);
+}
+
+.yt-embed-button-styling {
+    /* Styling */
+    height: 32px;
+    width: 32px;
+    text-align: center;
+    line-height: 32px;
+    text-decoration: none;
+    cursor: pointer;
+    
+    /* Background */
+    background: var(--bg-lighter);
+    border-image: var(--bg-regular);
+    border-style: solid;
+    border-radius: 32px;
+    box-shadow: -5px 5px 20px #0008;
+}
+.yt-embed-button-styling:disabled {
+    cursor: unset;
+    /* NOTE: pointer-events also controls hovering tooltips so we can't disable it. border-color defaults to -moz-buttonactiveborder, so just unset that instead */
+    /* pointer-events: none; */
+    border-color: unset;
+}
+
+#directory-indicator {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 0%);
+    fill: #FFFFFF22;
 }

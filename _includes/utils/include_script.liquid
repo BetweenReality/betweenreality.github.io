@@ -1,0 +1,51 @@
+{% comment -%}
+    TODO: This script is almost identical to include_style, merge them
+    
+    This script checks if the given JS scripts already exist (via the page_head_content variable defined in private/variables.liquid) and only includes them if they don't
+    Useful for templates that need a certain script that the document may not already have
+    Parameters:
+        scripts = The path to the scripts to add, separated by commas
+        noscript = (Default False) boolean indicating whether or not to add a <noscript> tag to the script
+        NOTE: The script must be a PATH, not the script link element (AKA the href you would use for the link)
+    TODO: Figure out a way to include these scripts in the head instead of in the middle of a document where this script is used
+{% endcomment -%}
+
+{% comment %} Convert to array {% endcomment -%}
+{% assign scripts = include.scripts | split: "," -%}
+
+{% comment %} Convert to full script element {% endcomment -%}
+{% assign scripts_new = "" | split: "" -%}
+{% for s in scripts -%}
+    {% capture script_full %}<script src="{{ s | strip }}"></script>{% endcapture -%}
+    {% assign scripts_new = scripts_new | push: script_full -%}
+{% endfor -%}
+{% assign scripts = scripts_new -%}
+
+{% comment %} TODO: For whatever reason the page_head_content variable is just empty sometimes so remake it here {% endcomment -%}
+{% if page_head_content == nil -%}
+    {% assign page_head_content = "" | split: "" -%}
+    {% capture page_head_content -%}
+        {% if page.head_content != nil %}{{ page.head_content | join: "," -}},{% endif -%}
+        {% if layout.head_content != nil %}{{ layout.head_content | join: "," -}}{% endif -%}
+    {% endcapture -%}
+    {% assign page_head_content = page_head_content | split: "," -%}
+{% endif -%}
+
+{% comment %} Compare every script with every script we already have {% endcomment -%}
+{% for c in page_head_content -%}
+    {% assign scripts_new = "" | split: "" -%}
+    {% for s in scripts -%}
+        {% comment %} If the scripts match, remove it from the array {% endcomment -%}
+        {% assign s2 = s | remove: c -%}
+        {% assign scripts_new = scripts_new | push: s2 -%}
+    {% endfor -%}
+    {% assign scripts = scripts_new -%}
+{% endfor -%}
+
+{% comment %} HACK: Add new scripts to the head content variable (even if they don't end up in the head) so that any future comparisons detect our newly added script {% endcomment -%}
+{% for c in scripts_new -%}
+    {% assign page_head_content = page_head_content | push: c -%}
+{% endfor -%}
+
+{% comment %} Output the scripts {% endcomment -%}
+{% for s in scripts -%}{{ s }}{% endfor -%}

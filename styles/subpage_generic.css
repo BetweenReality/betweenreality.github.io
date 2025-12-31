@@ -1,0 +1,14 @@
+/* Override */
+/* #wrapper {
+    flex-direction: row;
+} */
+
+/* Override */
+.box-inner-padding {
+    padding: 30px 40px 20px 40px;
+}
+
+#sub-box {
+    max-width: 90%;
+    align-self: center;
+}

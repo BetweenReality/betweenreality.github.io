@@ -1,0 +1,15 @@
+#notice-main-container {
+    margin: 25px;
+    align-self: center;
+}
+
+#notice-text-container {
+    text-align: center;
+    font-size: large;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.notice-text-italic {
+    font-style: italic;
+}

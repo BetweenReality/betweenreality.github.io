@@ -8,6 +8,7 @@
 {% comment %} TODO: Potentially fix the "wrapper" scenario so I don't need to use that everywhere {% endcomment -%}
 {% comment %} TODO: Convert applicable divs to more semantic elements for better readability {% endcomment -%}
 {% comment %} TODO: General cleanup of CSS styling {% endcomment -%}
+{% comment %} TODO: CSS Animations. If a button press is required, see https://stackoverflow.com/questions/64149198/is-it-possible-to-trigger-animations-only-when-button-is-clicked-without-using-j {% endcomment -%}
 {% comment %}
     TODO: Finish / Create pages:
     - TSP Beta
@@ -30,7 +31,8 @@
         {% include p.liquid i=2 n="templates/header.html" %}
         {% include p.liquid i=2 n="templates/nav.html" %}
         <main>
-            {% include p.liquid i=3 n="notices/scroll_to_top.html" %}
+            {% include p.liquid i=3 n="notices/button_yt_enable.html" %}
+            {% include p.liquid i=3 n="notices/button_scroll_to_top.html" %}
             {% include p.liquid i=3 c=content %}
         </main>
         {% include p.liquid i=2 n="templates/footer.html" %}

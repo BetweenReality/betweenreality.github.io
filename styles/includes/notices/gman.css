@@ -1,18 +1,4 @@
-#unfinished-main-container {
-    margin: 25px;
-}
-
-#unfinished-text-container {
-    text-align: center;
-    font-size: large;
-    font-style: italic;
-}
-#unfinished-button {
-    display: none; /* None by default, javascript enables it */
-}
-/* #unfinished-text {} */
-
-#cleverly-done {
+#gman {
     border: none;
     background-color: #0000;
     padding: 0;
@@ -26,6 +12,6 @@
     font-size: 2em;
     transform: scaleX(-1); /* Unicode "Right Speaker" variants face the wrong way, and the others have color which I don't want */
 }
-#cleverly-done:hover {
+#gman:hover {
     cursor: pointer;
 }

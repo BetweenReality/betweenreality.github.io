@@ -1,15 +1,17 @@
 <nav id="navMain">
     <div id="nav-links">
         <div id="nav-left">
-            <a class="nav-link" href="/">Home</a>
+            {% include utils/navlink.html src="/" title="Home" %}
             <!-- <a class="nav-link" href="/pages/resources">Resources</a> -->
         </div>
         <div id="nav-center">
-            <a class="nav-link" href="/pages/source_engine/the_stanley_parable/william_map_dump">TSP Beta</a>
+            {% comment %} <a class="nav-link" href="/pages/source_engine/the_stanley_parable/william_map_dump">TSP Beta</a>{% endcomment %}
+            {% include utils/navlink.html src="/pages/microcomps/" title="Microcomps" %}
+            {% include utils/navlink.html src="/pages/archives/" title="Archives" %}
         </div>
         <div id="nav-right">
-            <a class="nav-link" href="/pages/about">About</a>
-            <a class="nav-link" href="/pages/contact">Contact</a>
+            {% include utils/navlink.html src="/pages/about/" title="About" %}
+            {% include utils/navlink.html src="/pages/contact/" title="Contact" %}
         </div>
     </div>
     <div id="nav-bar"></div>

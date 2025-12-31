@@ -1,0 +1,33 @@
+{% comment %}
+    Parameters:
+    reason = The reason to show for the page being obsolete. If none is provided, no message is shown
+{% endcomment -%}
+
+{% include utils/include_style.liquid styles="/styles/includes/notices/notice_base.css" %}
+{% include utils/include_style.liquid styles="/styles/includes/notices/obsolete.css" %}
+{% include utils/include_script.liquid scripts="/scripts/js_enable.js" %}
+
+<div id="notice-main-container" class="shadow-box">
+    <h1 class="title-centered text-shadow-red-less">This page is Obsolete</h1>
+    <br>
+    <div id="notice-text-container" class="text-center">
+        <div class="title-centered">
+            {% include utils/gman.html audio="/media/audio/gman/arbitrary_imposition.mp3" %}
+            <div class="notice-text-italic">
+                <span>I do apologize for what must seem to you an arbitrary imposition, Dr. Freeman... I trust, it will all make sense to you in the course of...<br>
+                Well... I'm really not at liberty to say. In the meantime... This is where I get off.</span>
+            </div>
+        </div>
+        <br>
+        <div class="notice-text-italic">
+            This page is no longer needed and is subject to removal.<br>
+            Please gather your belongings, and depart from here prior to it's destruction.
+        </div>
+    </div>
+    {% if include.reason != nil %}
+        <p id="obsolete-reason" class="text-center text-color-dimmed">
+            <b>The following reason was provided:</b><br>
+            <i>{{ include.reason }}</i>
+        </p>
+    {% endif -%}
+</div>

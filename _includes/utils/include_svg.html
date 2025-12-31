@@ -1,0 +1,25 @@
+{% comment %}
+    In order to modify SVG properties from external SVG files you must format them properly. See: https://stackoverflow.com/a/39663457
+    This file automatically creates the proper SVG HTML code required for that. If you do not need this, simply use <img>
+    
+    Parameters:
+    (String) href [""] = The link to the SVG
+    (String) id [""] = The ID to give to the SVG
+    (String) class [""] = The classes to give to the SVG
+    (Size) width [16px] = The SVG width
+    (Size) height [16px] = The SVG height
+{% endcomment -%}
+
+{% assign _include_svg_href = include.href -%}
+{% assign _include_svg_id = include.id -%}
+{% assign _include_svg_class = include.class -%}
+{% assign _include_svg_width = include.width -%}
+{% assign _include_svg_height = include.height -%}
+
+{% if _include_svg_width == nil %}{% assign _include_svg_width = "16px" %}{% endif -%}
+{% if _include_svg_height == nil %}{% assign _include_svg_height = "16px" %}{% endif -%}
+
+{% comment %} TODO: If there is no id or class, don't keep an empty declaration here {% endcomment -%}
+<svg id="{{ _include_svg_id }}" class="{{ _include_svg_class }}" width="{{ _include_svg_width }}" height="{{ _include_svg_height }}">
+    <use xlink:href="{{ _include_svg_href }}"></use>
+</svg>

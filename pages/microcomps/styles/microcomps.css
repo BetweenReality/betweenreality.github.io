@@ -1,0 +1,65 @@
+.microcomp-season-container {
+    background: var(--bg-light);
+}
+
+.microcomp-container {
+    background: var(--bg-dark);
+}
+
+.microcomp-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-regular);
+}
+
+.microcomp-title {
+    align-self: center;
+    text-align: left;
+    margin: 10px;
+}
+
+.microcomp-subtitle {
+    align-self: center;
+    text-align: right;
+    margin: 10px;
+}
+
+.microcomp-images {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    /* TODO: What is this math. Calculating how one 16:9 side image should align with 3 smaller 16:9 images is 3:1, but here it wound up being more like 4/3:1. Now with 2 images instead the number is some random thing I approximated. Am I doing this math wrong? Doesn't matter anyway, adding a title to each image further screws this up (since even if the element ratio is correct the images themselves have a separate locked aspect ratio) so I have to approximate regardless. */
+    /* grid-template-columns: 2.116fr 1fr; */
+    
+    /* FIXME: This approximation sucks anyway because it doesn't work for smaller screen widths (due to the image captions not following the 16-9 rule, especially if the text goes on multiple lines). Could use a media query for this, but I feel like I'm just using grid wrong */
+    grid-template-columns: 2.38fr 1fr;
+}
+
+.microcomp-img-container-main {
+    grid-row-start: 1;
+    grid-row-end: 3;
+}
+.microcomp-container-img {
+    /* aspect-ratio: calc(16/9);
+    margin: 20px; */
+}
+.microcomp-img {
+    aspect-ratio: calc(16/9);
+    margin: 20px;
+    /* To fix submissions that don't have 16:9 aspect ratio */
+    /* TODO: Add this as an option for the main image include */
+    justify-content: center;
+    background-image: var(--vec-noise), var(--vec-lines-diag);
+    background-blend-mode: multiply;
+}
+
+.microcomp-img-title {
+    
+}
+.microcomp-img-subtitle {
+    
+}
+
+.microcomp-analysis {
+    background: var(--bg-regular);
+    padding: 10px;
+}

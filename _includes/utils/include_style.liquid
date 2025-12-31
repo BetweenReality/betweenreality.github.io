@@ -26,6 +26,16 @@
 {% endfor -%}
 {% assign styles = styles_new -%}
 
+{% comment %} TODO: For whatever reason the page_head_content variable is just empty sometimes so remake it here {% endcomment -%}
+{% if page_head_content == nil -%}
+    {% assign page_head_content = "" | split: "" -%}
+    {% capture page_head_content -%}
+        {% if page.head_content != nil %}{{ page.head_content | join: "," -}},{% endif -%}
+        {% if layout.head_content != nil %}{{ layout.head_content | join: "," -}}{% endif -%}
+    {% endcapture -%}
+    {% assign page_head_content = page_head_content | split: "," -%}
+{% endif -%}
+
 {% comment %} Compare every style with every style we already have {% endcomment -%}
 {% for c in page_head_content -%}
     {% assign styles_new = "" | split: "" -%}
@@ -36,5 +46,11 @@
     {% endfor -%}
     {% assign styles = styles_new -%}
 {% endfor -%}
+
+{% comment %} HACK: Add new styles to the head content variable (even if they don't end up in the head) so that any future comparisons detect our newly added style {% endcomment -%}
+{% for c in styles_new -%}
+    {% assign page_head_content = page_head_content | push: c -%}
+{% endfor -%}
+
 {% comment %} Output the styles {% endcomment -%}
 {% for s in styles -%}{{ s }}{% endfor -%}

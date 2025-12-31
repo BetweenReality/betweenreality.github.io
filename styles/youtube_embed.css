@@ -1,2 +1,20 @@
 /* Disable youtube embeds when javascript is disabled. This stylesheet should be loaded via a noscript tag */
-.youtube-embed { display: none; }
+.youtube-embed {
+    /* display: none; */
+}
+
+.youtube-embed-disabled-notice {
+    display: none;
+}
+
+/* .youtube-embed-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+} */
+
+/* .youtube-embed-container img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+} */

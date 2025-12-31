@@ -1,0 +1,11 @@
+{% comment %}
+    Parameters:
+    audio = [nil] The path to the audio file
+{% endcomment -%}
+
+{% include utils/include_style.liquid styles="/styles/includes/notices/gman.css" %}
+<div class="js-element">
+    <!-- HACK: There is no cross-browser way to style the audio player so I must use javascript here. This isn't vital though so it's fine -->
+    <button id="gman" onClick="gman_onclick()" data-gman="{{ include.audio }}">🕨</button>
+    <script src="/scripts/includes/notices/unfinished.js"></script>
+</div>

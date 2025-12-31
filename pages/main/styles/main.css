@@ -30,6 +30,9 @@ layout: none
     mask-repeat: no-repeat;
     mask-position: center -200px;
     
+    grid-row-start: 1;
+    grid-column-start: 1;
+    
     height: 960px;
     z-index: var(--zindex-min);
 }

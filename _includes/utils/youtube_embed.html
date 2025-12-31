@@ -1,23 +1,37 @@
 {% comment %} This is meant to quickly create a youtube embed. Since I try and remove as much garbage as possible it helps to have this as a template {% endcomment -%}
 {% comment %} NOTE: When using this make sure that the allow-same-origin attribute is enabled, otherwise the embed fails {% endcomment -%}
+{% comment %} TODO: What happens if the required video parameter is not passed in? Do we have to account for that just in case? {% endcomment -%}
 {% comment %}
     Parameters:
-    video  = (Required) The id of the youtube video to embed
-    class  = (Default "image-border" The class(es) to add to the iframe
-    id     = (Optional) The id to add to the iframe
-    width  = (Default 384) The width of the iframe
-    height = (Default 216) The height of the iframe
+    video    = (Required) The id of the youtube video to embed
+    class    = (Default "image-border" The class(es) to add to the iframe
+    id       = (Optional) The id to add to the iframe
+    autosize = (Default: false) Whether or not to have the iframe autosize. If true, the width and height parameters do nothing
+    width    = (Default 384) The width of the iframe
+    height   = (Default 216) The height of the iframe
 {% endcomment -%}
 
-{% assign _yt_embed_class  = include.class  -%}
-{% assign _yt_embed_id     = include.id     -%}
-{% assign _yt_embed_width  = include.width  -%}
-{% assign _yt_embed_height = include.height -%}
+{% assign _yt_embed_class    = include.class    -%}
+{% assign _img_embed_divclass = include.divclass -%}
+{% assign _yt_embed_id       = include.id       -%}
+{% assign _yt_embed_autosize = include.autosize -%}
+{% assign _yt_embed_width    = include.width    -%}
+{% assign _yt_embed_height   = include.height   -%}
 
-{% if _yt_embed_class  == nil %}{% assign _yt_embed_class  = "image-border" %}{% endif -%}
-{% if _yt_embed_width  == nil %}{% assign _yt_embed_width  = "384" %}{% endif -%}
-{% if _yt_embed_height == nil %}{% assign _yt_embed_height = "216" %}{% endif -%}
+{% comment %} {% if _yt_embed_class  == nil %}{% assign _yt_embed_class  = "image-border" %}{% endif -%} {% endcomment -%}
+{% comment %} {% if _yt_embed_class  == nil %}{% assign _yt_embed_class  = "" %}{% endif -%} {% endcomment -%}
+{% if _img_embed_divclass == nil %}{% assign _img_embed_divclass = "image-border" %}{% endif -%}
+{% if _yt_embed_autosize  == nil %}{% assign _yt_embed_autosize  = "false" %}{% endif -%}
+{% if _yt_embed_width  == nil and _img_embed_autosize != "true" %}{% assign _yt_embed_width  = "384" %}{% endif -%}
+{% if _yt_embed_height == nil and _img_embed_autosize != "true" %}{% assign _yt_embed_height = "216" %}{% endif -%}
 
-{% include utils/include_style.liquid styles="/styles/youtube_embed.css" noscript=true %}
-<iframe {% if include.id != nil %}id="{{ include.id }}" {% endif -%} class="youtube-embed {{ _yt_embed_class }}" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="https://www.youtube-nocookie.com/embed/{{ include.video }}?autoplay=0?&enablejsapi=0&modestbranding=1&iv_load_policy=3&playsinline=0" width="{{ _yt_embed_width }}" height="{{ _yt_embed_height }}" frameborder="0"></iframe>
-<noscript><img class="image-border" src="/media/images/youtube_requires_javascript.png" width="384" height="216"></noscript>
+{% if _yt_embed_autosize == "true" %}{% assign _yt_embed_class = _yt_embed_class | append: " image-expand" %}{% endif -%}
+
+<div class="{{ _img_embed_divclass }}">
+    {% include utils/include_style.liquid styles="/styles/youtube_embed.css" noscript=true %}
+    <!-- Unfortunately Youtube is dumb and requires it's cookies to function in an embed. It also needs javascript but that's obvious. I tried my best to get these embeds as private as possible but I can only do so much. I recommend just turning javascript off entirely if you don't want youtube's cookies following you here. -->
+    {% comment %} <iframe {% if include.id != nil %}id="{{ include.id }}" {% endif -%} class="youtube-embed {{ _yt_embed_class }}" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="https://www.youtube-nocookie.com/embed/{{ include.video }}?autoplay=0?&enablejsapi=0&modestbranding=1&iv_load_policy=3&playsinline=0" width="{{ _yt_embed_width }}" height="{{ _yt_embed_height }}" frameborder="0"></iframe> {% endcomment -%}
+    <iframe data-yt-embed-id="{{ include.video }}" {% if include.id != nil %}id="{{ include.id }}" {% endif -%} class="js-element youtube-embed {{ _yt_embed_class }}" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" width="{{ _yt_embed_width }}" height="{{ _yt_embed_height }}" frameborder="0"></iframe>
+    <img class="youtube-embed-disabled-notice {{ _yt_embed_class }}" src="/media/images/youtube/youtube_embeds_disabled.png" width="{{ _yt_embed_width }}" height="{{ _yt_embed_height }}">
+    <noscript><img class="{{ _yt_embed_class }}" src="/media/images/youtube/youtube_requires_javascript.png" width="{{ _yt_embed_width }}" height="{{ _yt_embed_height }}"></noscript>
+</div>

@@ -1,0 +1,41 @@
+{% comment %} A template for common images on the site. Makes it easier than directly using <img> since it provides default values. {% endcomment -%}
+{% comment %}
+    Parameters:
+    src      = (Default: "/media/images/placeholder.png") The source of the image file to display. If none is provided a default placeholder is used.
+    alt      = (Default: src_filename) The alt text for the image
+    class    = (Optional) The class(es) to add to the image
+    divclass = (Default: "image-border") The class(es) to add to the div containing the image
+    id       = (Optional) The id to add to the image
+    autosize = (Default: false) Whether or not to have the image autosize. If true, the width and height parameters do nothing
+    width    = (Default: 384) The width of the image
+    height   = (Default: 216) The height of the image
+{% endcomment -%}
+
+{% comment %} TODO: Merge this, video.html, and youtube_embed.html, as they all have a similar structure {% endcomment -%}
+
+{% assign _img_embed_src      = include.src      -%}
+{% assign _img_embed_alt      = include.alt      -%}
+{% assign _img_embed_class    = include.class    -%}
+{% assign _img_embed_divclass = include.divclass -%}
+{% assign _img_embed_id       = include.id       -%}
+{% assign _img_embed_autosize = include.autosize -%}
+{% assign _img_embed_width    = include.width    -%}
+{% assign _img_embed_height   = include.height   -%}
+
+{% if _img_embed_src      == nil %}{% assign _img_embed_src      = "/media/images/placeholder.png" %}{% endif -%}
+{% if _img_embed_alt      == nil %}{% assign _img_embed_alt      = include.src | split: "/" | last %}{% endif -%}
+{% comment %} {% if _img_embed_class    == nil %}{% assign _img_embed_class    = "" %}{% endif -%} {% endcomment -%}
+{% if _img_embed_divclass == nil %}{% assign _img_embed_divclass = "image-border" %}{% endif -%}
+{% if _img_embed_autosize == nil %}{% assign _img_embed_autosize = "false" %}{% endif -%}
+{% if _img_embed_width    == nil and _img_embed_autosize != "true" %}{% assign _img_embed_width  = "384" %}{% endif -%}
+{% if _img_embed_height   == nil and _img_embed_autosize != "true" %}{% assign _img_embed_height = "216" %}{% endif -%}
+
+{% if _img_embed_autosize == "true" %}{% assign _img_embed_class = _img_embed_class | append: " image-expand" %}{% endif -%}
+
+{% comment %} TODO: Add append method for class parameters, where if you begin with a "+" then it appends to the default classes we have here rather than overwriting {% endcomment -%}
+
+{% comment %} <img {% if include.id != nil -%} id="{{ include.id }}" {% endif -%} class="{{ _img_embed_class }}" src="{{ _img_embed_src }}" width="{{ _img_embed_width }}" height="{{ _img_embed_height }}" alt="{{ _img_embed_alt }}"> {% endcomment -%}
+
+<div class="{{ _img_embed_divclass }}">
+    <img {% if include.id != nil -%} id="{{ include.id }}" {% endif -%} class="{{ _img_embed_class }}" src="{{ _img_embed_src }}" {% if _img_embed_width != nil -%} width="{{ _img_embed_width }}" {% endif -%} {% if _img_embed_height != nil -%} height="{{ _img_embed_height }}" {% endif -%} alt="{{ _img_embed_alt }}">
+</div>

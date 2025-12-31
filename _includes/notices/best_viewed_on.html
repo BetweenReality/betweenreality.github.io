@@ -1,0 +1,27 @@
+{% comment %} Should only be used on pages that you determine look strange on smaller screens. Ideally you should fix that problem for those pages, but in the meantime this notice works {% endcomment -%}
+{% comment %}
+    Parameters:
+    background = [nil] ("none"|"blur"|"grain") Sets the background fill style
+{% endcomment -%}
+
+{% assign _bestviewed_bg = include.background -%}
+{% if _bestviewed_bg == nil %}{% assign _bestviewed_bg = "none" %}{% endif -%}
+
+{% if _bestviewed_bg == "blur" -%}{% assign _bestviewed_bg_class = "bg-blur" -%}
+{% elsif _bestviewed_bg == "grain" %}{% assign _bestviewed_bg_class = "bg-regular" -%}
+{% endif -%}
+    
+{% include utils/include_style.liquid styles="/styles/includes/notices/notice_base.css" %}
+{% comment %} {% include utils/include_script.liquid scripts="/scripts/js_enable.js" %} {% endcomment -%}
+
+<div id="notice-main-container" class="render-if-small-screen shadow-box {{ _bestviewed_bg_class }}">
+    <h1 class="title-centered text-shadow-yellow-less">This page is best viewed on a larger screen</h1>
+    <br>
+    <div id="notice-text-container" class="title-centered">
+        {% comment %} {% include utils/gman.html audio="/media/audio/gman/cleverly_done.wav" %} {% endcomment -%}
+        <div class="notice-text-italic">
+            This page has not yet been designed for smaller screens, such as found on mobile devices.<br>
+            Not everything may render as intended.
+        </div>
+    </div>
+</div>
