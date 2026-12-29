@@ -1,0 +1,38 @@
+---
+---
+
+:root {
+    --random-phrase-{% increment phrase_num %}: "You're (not) supposed to see this...";
+    --random-phrase-{% increment phrase_num %}: "This is a test (no it isn't).";
+    --random-phrase-{% increment phrase_num %}: "Welcome... Welcome to City 17...";
+    --random-phrase-{% increment phrase_num %}: "The Page Between Reality? No wonder I couldn't find it!";
+    --random-phrase-{% increment phrase_num %}: "What are you looking at?";
+    --random-phrase-{% increment phrase_num %}: "Is mayonnaise an instrument?";
+    --random-phrase-{% increment phrase_num %}: "*gasp* You noticed me!";
+    --random-phrase-{% increment phrase_num %}: "How many of these lines are there? Open the dev tools to find out!";
+    --random-phrase-{% increment phrase_num %}: "Splash text- oh wait, wrong game...";
+    --random-phrase-{% increment phrase_num %}: "Last time I checked, aliens were THREE dimensional!";
+    --random-phrase-{% increment phrase_num %}: "Oops, you trapped yourself! I guess that's it then.";
+    
+    --max-random-phrases: {% decrement phrase_num %};
+}
+
+@property --random-phrase-int {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+}
+
+#random-phrase {
+    --random-phrase-int: random(0, var(--max-random-phrases), 1);
+    
+    font-style: italic;
+}
+#random-phrase::before { content: var(--random-phrase-00); } /* Fallback phrase */
+
+/* HACK: All general browsers finally support CSS's random(), but now that I'm actually trying to implement it of course I still have to do workarounds to perform my specific task. The CSS if() function would be pretty good for this task, but that one has the exact same problem that random() used to have, in that not all browsers support it yet (notably Firefox). This container thing works in the meantime. https://stackoverflow.com/a/64322555 */
+
+{% comment %} We need 1 container per phrase, so generate them automatically {% endcomment -%}
+{% for i in (0..{{phrase_num}}) -%}
+    @container style(--random-phrase-int: {{ "" | append: i }}) { #random-phrase::before { content: var(--random-phrase-{{ "" | append: i }}); } }
+{% endfor %}

@@ -24,6 +24,14 @@ defaults:
             permalink: /:path/index:output_ext
             layout: default
             title: "The Page Between Reality"
+    
+    - # CSS pages shouldn't use those defaults. If they do, they start outputting nonsense HTML inside
+        scope:
+            path: "styles"
+        values:
+            permalink: /:path/:basename:output_ext # Just their exact path verbatim
+            layout: none
+    
     - # All sub pages are typically going to be in here
       # TODO: This should be merged with the above since all pages are now in this subdirectory and moved via the permalink control
         scope:
