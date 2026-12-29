@@ -15,6 +15,9 @@ livereload: true
 # HACK: Use this to set include directory to root, because include_relative doesn't accept "../" so this allows us to use any directory we want
 # includes_dir: .
 
+exclude:
+  - media/src/ # Don't need source files copied
+
 defaults:
     - # Defaults for all pages
         scope:
