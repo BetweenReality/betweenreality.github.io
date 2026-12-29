@@ -18,8 +18,8 @@
     
     /* NOTE: For a lighter effect you can use the original values in this order: 0.60, 0.80, 0.84, 0.88 */
     /* The ligher one is arguably better but I stayed with (the closest I could get within 2 decimal places to) the original tints just in case */
-    --vec-noise: url("/media/vector/pages/backgrounds/bg_noise.svg");
-    --vec-lines-diag: url("/media/vector/pages/backgrounds/bg_lines_diagonal.svg");
+    --vec-noise: url("/media/images/page/backgrounds/bg_noise.svg");
+    --vec-lines-diag: url("/media/images/page/backgrounds/bg_lines_diagonal.svg");
     --bg-lighter: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), var(--vec-noise);
     --bg-light:   linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.70)), var(--vec-noise);
     --bg-regular: linear-gradient(rgba(0,0,0,0.80), rgba(0,0,0,0.80)), var(--vec-noise);
@@ -265,7 +265,9 @@ a:active        { color: #88ff00; fill: #88ff00; }
     align-items: center;
 }
 /* BUG: If this is wrapped in a link, it adds an additional ~3.5 pixels to the bottom padding (maybe to the top as well) for some reason. */
-/* Putting this on the link element has the same problem, except now the border is only on the bottom of the image and behind it */
+/*      Putting this on the link element has the same problem, except now the border is only on the bottom of the image and behind it */
+/*      This also happens if you use this on a div, and then the img inside is wrapped in a span, which happens automatically when wrapping in <noscript>? If you set that span to have a different display type then the gap goes away, but why does it exist in the first place? */
+/*      If display: flex; is removed, then this bug appears even on other images that don't follow the rules above */
 .image-border {
     display: flex;
     border: #555 solid 5px;
