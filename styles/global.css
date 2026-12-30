@@ -268,6 +268,7 @@ a:active        { color: #88ff00; fill: #88ff00; }
 /*      Putting this on the link element has the same problem, except now the border is only on the bottom of the image and behind it */
 /*      This also happens if you use this on a div, and then the img inside is wrapped in a span, which happens automatically when wrapping in <noscript>? If you set that span to have a different display type then the gap goes away, but why does it exist in the first place? */
 /*      If display: flex; is removed, then this bug appears even on other images that don't follow the rules above */
+/*      Changing the display though has the unfortunate side effect of ruining some edge cases of center alignment -_- */
 .image-border {
     display: flex;
     border: #555 solid 5px;
@@ -275,6 +276,9 @@ a:active        { color: #88ff00; fill: #88ff00; }
     /* TODO: Regular --bg vars don't work due to relying on background layers which border-image does not have. I can set the base SVG, but I need to tint it somehow */
     /* border-image: var(--vec-noise); */
     box-shadow: 0px 0px 20px #000000;
+    
+    margin: auto; /* Fix some cases of center alignment not working. Could potentially break even more things by doing this. */
+    /* margin: 5px; */
 }
 
 .main-container {
@@ -452,4 +456,36 @@ a:active        { color: #88ff00; fill: #88ff00; }
     top: 100%;
     transform: translate(-50%, 0%);
     fill: #FFFFFF22;
+}
+
+/* TEMP: Moved these here from main.css */
+.map-table-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    
+    padding: 10px;
+    color: #EEFFEE;
+    text-shadow: 0px 0px 5px #00FF0088;
+}
+.map-table-description {
+    display: flex;
+    margin-left: 10%;
+    margin-right: 10%;
+    padding-bottom: 10px;
+}
+.map-table-images {
+    padding-bottom: 50px;
+}
+.map-table-image-container {
+    text-align: center;
+}
+.map-table-image-title {
+    padding: 10px;
+    
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.map-table-image-subtitle {
+    padding-bottom: 10px;
 }

@@ -9,7 +9,7 @@
 {% if _navlink_src == "/" %}{% assign _navlink_src = "/index.html" %}{% endif -%}
 
 <div class="nav-link-container">
-    {% comment %} BUG: This does not when a page doesn't directly specify permalink. If we have "/some/page/" then page.url will be "/some/page/index.html". Probably happens due to some weird misconfiguration on my part. A solution could be to manually compare page.url against variants of the include parameter (meaning check the end for "/", add on "include.html", etc) but then that might result in unexpected behavior potentially. {% endcomment -%}
+    {% comment %} BUG: This does not work when a page doesn't directly specify permalink. If we have "/some/page/" then page.url will be "/some/page/index.html". Probably happens due to some weird misconfiguration on my part. A solution could be to manually compare page.url against variants of the include parameter (meaning check the end for "/", add on "include.html", etc) but then that might result in unexpected behavior potentially. {% endcomment -%}
     {% if page.url == _navlink_src %}{% include utils/include_svg.html href="/media/images/page/directory_indicator.svg#directory-indicator-svg" id="directory-indicator" %}{% endif %}
     <a class="nav-link glow-link" href="{{ include.src }}">{{ include.title }}</a>
 </div>
