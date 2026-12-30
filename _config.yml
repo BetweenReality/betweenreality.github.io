@@ -17,6 +17,7 @@ livereload: true
 
 exclude:
   - media/src/ # Don't need source files copied
+  - vendor # If this fixes the random Github pages deploy error...
 
 defaults:
     - # Defaults for all pages
